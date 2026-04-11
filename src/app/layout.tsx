@@ -1,15 +1,15 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.bahcelievlersevinc.com'),
+  metadataBase: new URL('https://www.floryasevinc.com'),
   title: {
-    default: 'Bahçelievler Sevinç Dershanesi',
-    template: '%s | Bahçelievler Sevinç Dershanesi',
+    default: 'Florya Sevinç VIP Dershanesi',
+    template: '%s | Florya Sevinç VIP Dershanesi',
   },
-  description: "Bahçelievler — Sevinç Dershanesi. Hedef okuluna giden yol.",
-  authors: [{ name: 'Bahçelievler Sevinç Dershanesi', url: 'https://www.bahcelievlersevinc.com' }],
-  creator: 'Bahçelievler Sevinç Dershanesi',
-  publisher: 'Bahçelievler Sevinç Dershanesi',
+  description: "Florya — Sevinç VIP Dershanesi. Hedef okuluna giden yol.",
+  authors: [{ name: 'Florya Sevinç VIP Dershanesi', url: 'https://www.floryasevinc.com' }],
+  creator: 'Florya Sevinç VIP Dershanesi',
+  publisher: 'Florya Sevinç VIP Dershanesi',
   robots: {
     index: true,
     follow: true,
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'website',
-    siteName: 'Bahçelievler Sevinç Dershanesi',
+    siteName: 'Florya Sevinç VIP Dershanesi',
     locale: 'tr_TR',
   },
   twitter: {

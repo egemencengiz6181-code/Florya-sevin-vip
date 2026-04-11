@@ -97,15 +97,13 @@ interface ServicesGridProps {
   pageSubtitle: string;
   sectionOrtaokul: string;
   sectionLise: string;
-  sectionVip: string;
   sectionDestek: string;
   cards: Array<{ slug: string; icon: string; span?: string; title: string; description: string }>;
 }
 
-export default function ServicesPageClient({ pageTitle, pageSubtitle, sectionOrtaokul, sectionLise, sectionVip, sectionDestek, cards }: ServicesGridProps) {
-  const ortaokul = cards.filter(c => ['6-sinif','7-sinif','8-sinif'].includes(c.slug));
+export default function ServicesPageClient({ pageTitle, pageSubtitle, sectionOrtaokul, sectionLise, sectionDestek, cards }: ServicesGridProps) {
+  const ortaokul = cards.filter(c => ['5-sinif','6-sinif','7-sinif','8-sinif'].includes(c.slug));
   const lise = cards.filter(c => ['9-sinif','10-sinif','11-sinif','12-sinif','mezun'].includes(c.slug));
-  const vip = cards.filter(c => ['8-sinif-vip','12-sinif-vip'].includes(c.slug));
   const destek = cards.filter(c => ['deneme-kulubu','ozel-ders'].includes(c.slug));
 
   return (
@@ -144,15 +142,6 @@ export default function ServicesPageClient({ pageTitle, pageSubtitle, sectionOrt
           <SectionHeader title={sectionLise} />
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {lise.map((card) => (
-              <ServiceCard key={card.slug} {...card} />
-            ))}
-          </div>
-        </section>
-
-        <section className="mb-32">
-          <SectionHeader title={sectionVip} />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {vip.map((card) => (
               <ServiceCard key={card.slug} {...card} />
             ))}
           </div>

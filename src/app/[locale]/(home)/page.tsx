@@ -17,7 +17,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'Index' });
-  const origin = 'https://www.bahcelievlersevinc.com';
+  const origin = 'https://www.floryasevinc.com';
   return {
     title: t('title'),
     description: t('description'),
@@ -89,7 +89,7 @@ export default async function IndexPage({
               </span>
             </>
           }
-          description="Bahçelievler Sevinç Dershanesi, 6. sınıftan mezuna kadar öğrencilerin LGS ve YKS’de hedef okullarına ulaşmalarını sağlamak için deneyimli öğretmen kadrosu ve zengin eğitim materyalleriyle akademik seviyelerini yükseltmeye odaklanır. Sunduğumuz programlar öğrencilerin yalnızca teorik bilgi değil, aynı zamanda pratik becerilerini de geliştirerek sınavlarda yüksek başarı göstermelerini sağlar."
+          description="Florya Sevinç VIP Dershanesi, 5. sınıftan mezuna kadar öğrencilerin LGS ve YKS'de hedef okullarına ulaşmalarını sağlamak için deneyimli öğretmen kadrosu ve zengin eğitim materyalleriyle akademik seviyelerini yükseltmeye odaklanır. Sunduğumuz programlar öğrencilerin yalnızca teorik bilgi değil, aynı zamanda pratik becerilerini de geliştirerek sınavlarda yüksek başarı göstermelerini sağlar."
         />
 
         <TestimonialsSection items={testimonialItems} title={testimonialsTitle} subtitle={testimonialsSubtitle} />

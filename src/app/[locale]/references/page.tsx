@@ -8,14 +8,14 @@ type Student = {
 };
 
 const students: Student[] = [
-  { name: 'Ayşe K.',   achievement: 'YKS — İstanbul Tıp Fakültesi',      exam: 'YKS' },
-  { name: 'Kerem A.', achievement: "YKS İlk 1000",            exam: 'YKS_RANK' },
-  { name: 'Selin T.', achievement: 'YKS — İTÜ Bilgisayar Müh.',    exam: 'YKS' },
-  { name: 'Mert Ö.',  achievement: 'YKS İlk 500',                     exam: 'YKS_RANK' },
-  { name: 'Zeynep B.', achievement: 'YKS — Boğaziçi Üniversitesi',    exam: 'YKS' },
-  { name: 'Arda Y.',  achievement: "YKS İlk 2000",            exam: 'YKS_RANK' },
-  { name: 'Melis G.', achievement: 'YKS — Hacettepe Tıp Fak.', exam: 'YKS' },
-  { name: 'Can S.',   achievement: 'YKS — Ankara Hukuk Fak.',                     exam: 'YKS' },
+  { name: 'Elif Y.',   achievement: 'YKS — İstanbul Tıp Fakültesi',      exam: 'YKS' },
+  { name: 'Burak K.',  achievement: 'YKS İlk 100',                        exam: 'YKS_RANK' },
+  { name: 'Selin T.',  achievement: 'YKS — Boğaziçi Bilgisayar Müh.',    exam: 'YKS' },
+  { name: 'Mert Ö.',   achievement: 'YKS İlk 500',                        exam: 'YKS_RANK' },
+  { name: 'Zeynep B.', achievement: 'YKS — ODTÜ Elektrik-Elektronik',    exam: 'YKS' },
+  { name: 'Arda Y.',   achievement: 'YKS İlk 1000',                       exam: 'YKS_RANK' },
+  { name: 'Melis G.',  achievement: 'YKS — Hacettepe Tıp Fakültesi',     exam: 'YKS' },
+  { name: 'Can S.',    achievement: 'YKS — Galatasaray Hukuk Fak.',       exam: 'YKS' },
 ];
 
 function AchievementCard({ name, achievement, exam }: Student) {

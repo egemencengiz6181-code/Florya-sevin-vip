@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import ReneeServiceCard from '@/components/ui/renee-service-card';
 
-const serviceSlugs = ['6-sinif', '7-sinif', '8-sinif', '9-sinif', '10-sinif', '11-sinif', '12-sinif', 'mezun', '8-sinif-vip', '12-sinif-vip', 'deneme-kulubu', 'ozel-ders'];
+const serviceSlugs = ['5-sinif', '6-sinif', '7-sinif', '8-sinif', '9-sinif', '10-sinif', '11-sinif', '12-sinif', 'mezun', 'deneme-kulubu', 'ozel-ders'];
 
 export default async function ServicesSection() {
   const t = await getTranslations('Services');
@@ -11,7 +11,7 @@ export default async function ServicesSection() {
     title: t(`items.${slug}.title`),
     description: t(`items.${slug}.description`),
     href: `/services/${slug}`,
-    features: (t.raw(`items.${slug}.features`) as string[]).slice(0, 4),
+    features: ((t.raw(`items.${slug}.features`) as string[]) ?? []).slice(0, 4),
   }));
 
   return (

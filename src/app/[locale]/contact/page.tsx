@@ -60,7 +60,7 @@ export default function ContactPage() {
                 <div>
                   <h3 className="text-lg font-semibold mb-2">{t('info.address')}</h3>
                   <p className="text-foreground/40 font-light leading-relaxed">
-                    Haznedar, Bahçelievler Mahallesi, Bağcılar Caddesi No:11, Bahçelievler/İstanbul
+                    Şenlikköy, Florya Caddesi, Özgen Sokak, No: 3A/1, Bakırköy/İstanbul
                   </p>
                 </div>
               </div>
@@ -72,8 +72,8 @@ export default function ContactPage() {
                 <div>
                   <h3 className="text-lg font-semibold mb-2">{t('info.phone')}</h3>
                   <div className="space-y-2">
-                    <a href="tel:+902125054001" className="block text-foreground/40 font-light hover:text-primary-light transition-colors">
-                      0(212) 505 40 01
+                    <a href="tel:+902125984550" className="block text-foreground/40 font-light hover:text-primary-light transition-colors">
+                      0(212) 598 45 50
                     </a>
                   </div>
                 </div>
@@ -85,8 +85,8 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h3 className="text-lg font-semibold mb-2">{t('info.email')}</h3>
-                  <a href="mailto:bahcelievlersevinckurs@gmail.com" className="text-foreground/40 font-light leading-relaxed hover:text-primary-light transition-colors block">
-                    bahcelievlersevinckurs@gmail.com
+                  <a href="mailto:floryasevinckurumlari@abdkurumlari.com" className="text-foreground/40 font-light leading-relaxed hover:text-primary-light transition-colors block">
+                    floryasevinckurumlari@abdkurumlari.com
                   </a>
                 </div>
               </div>

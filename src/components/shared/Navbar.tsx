@@ -57,6 +57,7 @@ export default function Navbar() {
   ], [t])
 
   const services: ServiceItem[] = useMemo(() => [
+    { title: st('items.5-sinif.title'), description: st('items.5-sinif.description'), href: "/services/5-sinif", icon: GraduationCap },
     { title: st('items.6-sinif.title'), description: st('items.6-sinif.description'), href: "/services/6-sinif", icon: GraduationCap },
     { title: st('items.7-sinif.title'), description: st('items.7-sinif.description'), href: "/services/7-sinif", icon: GraduationCap },
     { title: st('items.8-sinif.title'), description: st('items.8-sinif.description'), href: "/services/8-sinif", icon: Trophy },
@@ -65,8 +66,6 @@ export default function Navbar() {
     { title: st('items.11-sinif.title'), description: st('items.11-sinif.description'), href: "/services/11-sinif", icon: GraduationCap },
     { title: st('items.12-sinif.title'), description: st('items.12-sinif.description'), href: "/services/12-sinif", icon: Trophy },
     { title: st('items.mezun.title'), description: st('items.mezun.description'), href: "/services/mezun", icon: Trophy },
-    { title: st('items.8-sinif-vip.title'), description: st('items.8-sinif-vip.description'), href: "/services/8-sinif-vip", icon: Star },
-    { title: st('items.12-sinif-vip.title'), description: st('items.12-sinif-vip.description'), href: "/services/12-sinif-vip", icon: Star },
   // eslint-disable-next-line react-hooks/exhaustive-deps
   ], [st])
 
@@ -109,7 +108,7 @@ export default function Navbar() {
         <Link href="/" className="flex items-center">
           <Image 
                       src="/logos/Sevinc-Koleji-Logo.png" 
-            alt="Bahçelievler Sevinç Dershanesi" 
+            alt="Florya Sevinç VIP Dershanesi" 
             width={240} 
             height={72} 
             className="h-[64px] md:h-[80px] w-auto object-contain"
@@ -246,7 +245,7 @@ export default function Navbar() {
             <Link href="/" onClick={() => setIsMobileOpen(false)}>
               <Image
                 src="/logos/Sevinc-Koleji-Logo.png"
-                alt="Bahçelievler Sevinç Dershanesi"
+                alt="Florya Sevinç VIP Dershanesi"
                 width={200}
                 height={60}
                 className="h-[56px] w-auto object-contain"

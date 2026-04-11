@@ -24,7 +24,7 @@ export default function Footer() {
       {/* Google Maps Section */}
       <div className="w-full h-[400px] relative overflow-hidden group">
         <iframe
-          src="https://maps.google.com/maps?q=Haznedar,+Bah%C3%A7elievler+Mahallesi,+Ba%C4%9Fc%C4%B1lar+Caddesi+No:11,+Bah%C3%A7elievler/%C4%B0stanbul&t=&z=16&ie=UTF8&iwloc=&output=embed"
+          src="https://maps.google.com/maps?q=%C5%9Eenlikk%C3%B6y,+Florya+Caddesi,+%C3%96zgen+Sokak,+No:+3A/1,+Bak%C4%B1rk%C3%B6y/%C4%B0stanbul&t=&z=16&ie=UTF8&iwloc=&output=embed"
           width="100%"
           height="100%"
           style={{ border: 0, filter: 'grayscale(1) contrast(1.2) invert(0.9)' }}
@@ -45,7 +45,7 @@ export default function Footer() {
             <Link href="/" className="inline-block">
               <Image 
                 src="/logos/Sevinc-Koleji-Logo.png" 
-                alt="Bahçelievler Sevinç Dershanesi" 
+                alt="Florya Sevinç VIP Dershanesi" 
                 width={200} 
                 height={80} 
                 className="h-20 w-auto object-contain"
@@ -105,18 +105,18 @@ export default function Footer() {
                 </div>
                 <div className="flex items-center gap-3 text-foreground/40">
                   <Mail className="w-5 h-5 text-primary shrink-0" />
-                  <a href="mailto:bahcelievlersevinckurs@gmail.com" className="hover:text-white transition-colors">
-                    bahcelievlersevinckurs@gmail.com
+                  <a href="mailto:floryasevinckurumlari@abdkurumlari.com" className="hover:text-white transition-colors">
+                    floryasevinckurumlari@abdkurumlari.com
                   </a>
                 </div>
               </div>
               
               <div className="flex flex-col justify-end gap-2">
                 <a 
-                  href="tel:+902125054001" 
+                  href="tel:+902125984550" 
                   className="inline-flex items-center gap-2 text-primary font-medium group"
                 >
-                  <span>0(212) 505 40 01</span>
+                  <span>0(212) 598 45 50</span>
                   <ExternalLink className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                 </a>
               </div>

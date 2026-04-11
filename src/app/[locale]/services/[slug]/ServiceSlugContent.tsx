@@ -176,7 +176,7 @@ export default function ServiceSlugContent({ slug, images, i18n }: Props) {
             </ul>
             <div className="mt-8 pt-8 border-t border-black/5 dark:border-white/5">
               <a
-                href="tel:+902125054001"
+                href="tel:+902125984550"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group flex items-center justify-center gap-2 w-full px-6 py-4 rounded-2xl bg-[#E35205] hover:bg-[#A03500] text-white font-semibold text-sm transition-all hover:scale-[1.02] active:scale-[0.98] shadow-[0_0_24px_rgba(227,82,5,0.35)]"

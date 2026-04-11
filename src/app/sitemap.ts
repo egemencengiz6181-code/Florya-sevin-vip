@@ -1,10 +1,11 @@
 import type { MetadataRoute } from 'next';
 import { works } from '@/config/works';
 
-const origin = 'https://www.bahcelievlersevinc.com';
+const origin = 'https://www.floryasevinc.com';
 const locales = ['tr'] as const;
 
 const serviceSlugs = [
+  '5-sinif',
   '6-sinif',
   '7-sinif',
   '8-sinif',
@@ -13,8 +14,6 @@ const serviceSlugs = [
   '11-sinif',
   '12-sinif',
   'mezun',
-  '8-sinif-vip',
-  '12-sinif-vip',
   'deneme-kulubu',
   'ozel-ders',
 ] as const;
