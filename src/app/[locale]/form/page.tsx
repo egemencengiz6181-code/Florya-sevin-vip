@@ -4,6 +4,7 @@ import { useState, FormEvent } from "react";
 import { motion } from "framer-motion";
 import { CheckCircle2, Send, Loader2 } from "lucide-react";
 import Image from "next/image";
+import KvkkConsent from "@/components/shared/KvkkConsent";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
@@ -30,6 +31,7 @@ export default function FormPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState("");
+  const [consent, setConsent] = useState(false);
 
   const gradeOptions = [
     "5. Sınıf",
@@ -52,6 +54,7 @@ export default function FormPage() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (!consent) return;
     setIsSubmitting(true);
     setError("");
 
@@ -62,8 +65,11 @@ export default function FormPage() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
+          type: "contact",
+          consent,
           name: `${formData.studentName} (Veli: ${formData.parentName})`,
-          email: formData.email || "form@landing.com",
+          phone: formData.phone,
+          email: formData.email,
           subject: `Reklam Formu - ${formData.grade} - ${formData.program}`,
           message: `Öğrenci: ${formData.studentName}
 Veli: ${formData.parentName}
@@ -163,10 +169,11 @@ ${formData.notes ? `\nNot: ${formData.notes}` : ""}`,
         >
           {/* Öğrenci Adı Soyadı */}
           <div>
-            <label className="block text-sm font-semibold text-slate-700 dark:text-white/80 mb-2">
+            <label htmlFor="f-1" className="block text-sm font-semibold text-slate-700 dark:text-white/80 mb-2">
               Öğrenci Adı Soyadı <span className="text-red-500">*</span>
             </label>
             <input
+              id="f-1"
               type="text"
               required
               value={formData.studentName}
@@ -180,10 +187,11 @@ ${formData.notes ? `\nNot: ${formData.notes}` : ""}`,
 
           {/* Veli Adı Soyadı */}
           <div>
-            <label className="block text-sm font-semibold text-slate-700 dark:text-white/80 mb-2">
+            <label htmlFor="f-2" className="block text-sm font-semibold text-slate-700 dark:text-white/80 mb-2">
               Veli Adı Soyadı <span className="text-red-500">*</span>
             </label>
             <input
+              id="f-2"
               type="text"
               required
               value={formData.parentName}
@@ -197,10 +205,11 @@ ${formData.notes ? `\nNot: ${formData.notes}` : ""}`,
 
           {/* Telefon */}
           <div>
-            <label className="block text-sm font-semibold text-slate-700 dark:text-white/80 mb-2">
+            <label htmlFor="f-3" className="block text-sm font-semibold text-slate-700 dark:text-white/80 mb-2">
               Telefon Numarası <span className="text-red-500">*</span>
             </label>
             <input
+              id="f-3"
               type="tel"
               required
               value={formData.phone}
@@ -214,10 +223,11 @@ ${formData.notes ? `\nNot: ${formData.notes}` : ""}`,
 
           {/* E-posta (opsiyonel) */}
           <div>
-            <label className="block text-sm font-semibold text-slate-700 dark:text-white/80 mb-2">
+            <label htmlFor="f-4" className="block text-sm font-semibold text-slate-700 dark:text-white/80 mb-2">
               E-posta
             </label>
             <input
+              id="f-4"
               type="email"
               value={formData.email}
               onChange={(e) =>
@@ -230,10 +240,11 @@ ${formData.notes ? `\nNot: ${formData.notes}` : ""}`,
 
           {/* Sınıf */}
           <div>
-            <label className="block text-sm font-semibold text-slate-700 dark:text-white/80 mb-2">
+            <label htmlFor="f-5" className="block text-sm font-semibold text-slate-700 dark:text-white/80 mb-2">
               Önümüzdeki Yıl Sınıfı <span className="text-red-500">*</span>
             </label>
             <select
+              id="f-5"
               required
               value={formData.grade}
               onChange={(e) =>
@@ -252,10 +263,11 @@ ${formData.notes ? `\nNot: ${formData.notes}` : ""}`,
 
           {/* Mevcut Okul */}
           <div>
-            <label className="block text-sm font-semibold text-slate-700 dark:text-white/80 mb-2">
+            <label htmlFor="f-6" className="block text-sm font-semibold text-slate-700 dark:text-white/80 mb-2">
               Mevcut Okulu <span className="text-red-500">*</span>
             </label>
             <input
+              id="f-6"
               type="text"
               required
               value={formData.currentSchool}
@@ -269,10 +281,11 @@ ${formData.notes ? `\nNot: ${formData.notes}` : ""}`,
 
           {/* İlçe */}
           <div>
-            <label className="block text-sm font-semibold text-slate-700 dark:text-white/80 mb-2">
+            <label htmlFor="f-7" className="block text-sm font-semibold text-slate-700 dark:text-white/80 mb-2">
               Bulunduğunuz İlçe <span className="text-red-500">*</span>
             </label>
             <input
+              id="f-7"
               type="text"
               required
               value={formData.district}
@@ -286,10 +299,11 @@ ${formData.notes ? `\nNot: ${formData.notes}` : ""}`,
 
           {/* Program */}
           <div>
-            <label className="block text-sm font-semibold text-slate-700 dark:text-white/80 mb-2">
+            <label htmlFor="f-8" className="block text-sm font-semibold text-slate-700 dark:text-white/80 mb-2">
               İlgilendiğiniz Program <span className="text-red-500">*</span>
             </label>
             <select
+              id="f-8"
               required
               value={formData.program}
               onChange={(e) =>
@@ -308,10 +322,11 @@ ${formData.notes ? `\nNot: ${formData.notes}` : ""}`,
 
           {/* Ek Not (opsiyonel) */}
           <div>
-            <label className="block text-sm font-semibold text-slate-700 dark:text-white/80 mb-2">
+            <label htmlFor="f-9" className="block text-sm font-semibold text-slate-700 dark:text-white/80 mb-2">
               Ek Not
             </label>
             <textarea
+              id="f-9"
               rows={4}
               value={formData.notes}
               onChange={(e) =>
@@ -322,6 +337,8 @@ ${formData.notes ? `\nNot: ${formData.notes}` : ""}`,
             />
           </div>
 
+          <KvkkConsent id="kvkk-form" checked={consent} onChange={setConsent} />
+
           {error && (
             <div className="p-4 rounded-xl bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 text-sm">
               {error}
@@ -331,7 +348,7 @@ ${formData.notes ? `\nNot: ${formData.notes}` : ""}`,
           {/* Submit */}
           <button
             type="submit"
-            disabled={isSubmitting}
+            disabled={isSubmitting || !consent}
             className="w-full px-8 py-4 rounded-2xl bg-[#E35205] hover:bg-[#A03500] text-white font-semibold text-lg flex items-center justify-center gap-3 transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_0_20px_rgba(227,82,5,0.3)] hover:shadow-[0_0_32px_rgba(227,82,5,0.5)]"
           >
             {isSubmitting ? (

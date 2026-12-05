@@ -6,6 +6,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { X, ArrowRight, ArrowLeft, CheckCircle2, Building2, Lightbulb, Send, Loader2 } from "lucide-react";
 import { GradientButton } from "@/components/ui/gradient-button";
+import KvkkConsent from "./KvkkConsent";
+import { site } from "@/config/site";
 
 // ── Types ────────────────────────────────────────────────────────────────────
 type Path = "existing" | "new" | null;
@@ -113,6 +115,8 @@ export default function AnalysisModal() {
   const [form, setForm] = useState<FormData>(INITIAL);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [consent, setConsent] = useState(false);
+  const [error, setError] = useState("");
 
   // Mobil sticky butonun tetikleyebilmesi için custom event dinle
   useEffect(() => {
@@ -145,23 +149,24 @@ export default function AnalysisModal() {
 
   const handleClose = () => {
     setOpen(false);
-    setTimeout(() => { setStep(0); setForm(INITIAL); setSuccess(false); }, 400);
+    setTimeout(() => { setStep(0); setForm(INITIAL); setSuccess(false); setConsent(false); setError(""); }, 400);
   };
 
   const handleSubmit = async () => {
+    if (!consent) return;
     setLoading(true);
+    setError("");
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type: "analysis", ...form }),
+        body: JSON.stringify({ type: "analysis", ...form, consent }),
       });
-      const data = await res.json();
-      console.log("[AnalysisModal] Response:", data);
+      if (!res.ok) throw new Error("send failed");
       setSuccess(true);
       setStep(totalSteps);
-    } catch (e) {
-      console.error(e);
+    } catch {
+      setError(`Talebiniz gönderilemedi. Lütfen ${site.phoneDisplay} numarasından bizi arayın.`);
     } finally {
       setLoading(false);
     }
@@ -170,10 +175,10 @@ export default function AnalysisModal() {
   const canNext = (() => {
     if (step === 0) return form.path !== null;
     if (step === 1) {
-      if (form.path === "existing") return !!form.name && !!form.email;
-      return !!form.sector && !!form.name && !!form.email;
+      if (form.path === "existing") return !!form.name && (!!form.phone || !!form.email);
+      return !!form.sector && !!form.name && (!!form.phone || !!form.email);
     }
-    if (step === 2) return !!form.request;
+    if (step === 2) return true;
     return true;
   })();
 
@@ -206,7 +211,7 @@ export default function AnalysisModal() {
                 onClick={(e) => e.stopPropagation()}
               >
                 {/* Purple glow top */}
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[200px] bg-[#E35205]/10  rounded-full pointer-events-none" />
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[200px] bg-[#E35205]/10 rounded-full blob-soft pointer-events-none" />
 
                 <div className="relative p-8">
                   {/* Header */}
@@ -319,6 +324,8 @@ export default function AnalysisModal() {
                           value={form.request}
                           onChange={(v) => set("request", v)}
                         />
+                        <KvkkConsent id="kvkk-modal" checked={consent} onChange={setConsent} />
+                        {error && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{error}</p>}
                       </motion.div>
                     )}
 
@@ -370,7 +377,7 @@ export default function AnalysisModal() {
                       ) : (
                         <button
                           onClick={handleSubmit}
-                          disabled={!canNext || loading}
+                          disabled={!canNext || loading || !consent}
                           className="flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#E35205] hover:bg-[#A03500] disabled:opacity-30 disabled:cursor-not-allowed text-white text-sm font-semibold transition-all hover:scale-105 active:scale-95"
                         >
                           {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}

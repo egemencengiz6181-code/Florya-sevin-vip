@@ -166,8 +166,8 @@ export default function ReferencesContent({
   return (
     <div className="min-h-screen pt-40 pb-24 relative overflow-hidden bg-transparent z-10">
       {/* Ambient background glows */}
-      <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-[#E35205]/6  rounded-full pointer-events-none -z-10" />
-      <div className="absolute top-40 right-1/4 w-[500px] h-[500px] bg-[#A03500]/6  rounded-full pointer-events-none -z-10" />
+      <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-[#E35205]/6 rounded-full blob-soft pointer-events-none -z-10" />
+      <div className="absolute top-40 right-1/4 w-[500px] h-[500px] bg-[#A03500]/6 rounded-full blob-soft pointer-events-none -z-10" />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         {/* ── BAŞLIK ── */}

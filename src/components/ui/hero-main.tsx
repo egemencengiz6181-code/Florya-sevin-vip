@@ -60,7 +60,8 @@ export default function HeroMain() {
         >
           <span className="w-1.5 h-1.5 rounded-full bg-[#E35205] animate-pulse" />
           <span className="text-xs font-semibold tracking-[0.25em] uppercase text-[#E35205]/80">
-            Florya / İstanbul
+            <span className="hidden sm:inline">Florya Dershane · Bakırköy / İstanbul</span>
+            <span className="sm:hidden">Florya · Bakırköy</span>
           </span>
         </motion.div>
 
@@ -109,7 +110,7 @@ export default function HeroMain() {
           className="flex flex-col sm:flex-row items-center justify-center gap-4"
         >
           <a
-            href="https://wa.me/902125984550"
+            href="https://wa.me/902125984550?text=Merhaba%2C%20Florya%20Sevin%C3%A7%20V%C4%B0P%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
             target="_blank"
             rel="noopener noreferrer"
             className="group inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#E35205] hover:bg-[#A03500] text-white font-semibold text-sm tracking-wide transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_0_32px_rgba(227,82,5,0.45)] hover:shadow-[0_0_48px_rgba(227,82,5,0.6)]"

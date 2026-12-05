@@ -279,9 +279,9 @@ export default function RehberlikPage() {
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
 
       {/* ambient glows */}
-      <div className="fixed top-[-80px] left-1/2 -translate-x-1/2 w-[900px] h-[600px] bg-[#A03500]/8  rounded-full pointer-events-none -z-10" />
-      <div className="fixed top-[40%] right-[-80px] w-[500px] h-[500px] bg-[#E35205]/5  rounded-full pointer-events-none -z-10" />
-      <div className="fixed bottom-0 left-[-80px] w-[400px] h-[400px] bg-[#A03500]/5  rounded-full pointer-events-none -z-10" />
+      <div className="fixed top-[-80px] left-1/2 -translate-x-1/2 w-[900px] h-[600px] bg-[#A03500]/8 rounded-full blob-soft pointer-events-none -z-10" />
+      <div className="fixed top-[40%] right-[-80px] w-[500px] h-[500px] bg-[#E35205]/5 rounded-full blob-soft pointer-events-none -z-10" />
+      <div className="fixed bottom-0 left-[-80px] w-[400px] h-[400px] bg-[#A03500]/5 rounded-full blob-soft pointer-events-none -z-10" />
 
       {/* ══ HERO ════════════════════════════════════════════════════════ */}
       <section ref={heroRef} className="relative min-h-[85vh] flex items-center pt-32 pb-20 px-6">

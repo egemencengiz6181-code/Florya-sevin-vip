@@ -15,14 +15,14 @@ export default async function ServicesSection() {
   }));
 
   return (
-    <section className="py-32 relative overflow-hidden bg-transparent">
+    <section className="py-20 md:py-32 relative overflow-hidden bg-transparent">
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="text-center mb-24">
+        <div className="text-center mb-12 md:mb-24">
           <h2 className="text-sm font-bold uppercase tracking-[0.3em] text-primary mb-4">{t('title')}</h2>
-          <h3 className="text-4xl md:text-6xl font-bold tracking-tighter text-slate-900 dark:text-white">{t('subtitle')}</h3>
+          <p className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tighter text-slate-900 dark:text-white">{t('subtitle')}</p>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-8">
+        <div className="flex flex-wrap justify-center gap-3 md:gap-8">
           {services.map((service) => (
             <div key={service.slug} className="w-full md:w-[calc(50%-16px)] lg:w-[calc(25%-24px)]">
               <ReneeServiceCard {...service} />

@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import HeroMain from '@/components/ui/hero-main';
 import ServicesGrid from '@/components/sections/ServicesGrid';
+import LocalSeoSection from '@/components/sections/LocalSeoSection';
 import { getTranslations } from 'next-intl/server';
+import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 
@@ -17,25 +19,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'Index' });
-  const origin = 'https://www.floryasevinc.com';
-  return {
-    title: t('title'),
-    description: t('description'),
-    alternates: {
-      canonical: `${origin}/${locale}`,
-      languages: { tr: `${origin}/tr`, en: `${origin}/en` },
-    },
-    openGraph: {
-      title: t('title'),
-      description: t('description'),
-      url: `${origin}/${locale}`,
-      locale: locale === 'en' ? 'en_US' : 'tr_TR',
-    },
-    twitter: {
-      title: t('title'),
-      description: t('description'),
-    },
-  };
+  return pageMeta({ title: t('title'), description: t('description'), path: '/' });
 }
 
 export default async function IndexPage({
@@ -57,7 +41,7 @@ export default async function IndexPage({
         <ServicesGrid />
 
         {/* Neden Biz */}
-        <section className="py-32 relative overflow-hidden">
+        <section className="py-20 md:py-32 relative overflow-hidden">
           {/* Watermark arka plan yazısı */}
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-0 overflow-hidden">
             <ShimmerText className="text-[clamp(4rem,14vw,11rem)] font-black tracking-tighter leading-none uppercase">
@@ -69,7 +53,7 @@ export default async function IndexPage({
             <p className="text-3xl md:text-5xl font-bold tracking-tighter leading-tight text-slate-900 dark:text-white mb-8">
               {t('description')}
             </p>
-            <Link 
+            <Link
               href={`/${locale}/contact`}
               className="inline-flex items-center px-8 py-4 bg-[#E35205] hover:bg-[#A03500] text-white font-medium rounded-full transition-all hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(227,82,5,0.3)]"
             >
@@ -84,7 +68,7 @@ export default async function IndexPage({
           title={
             <>
               Sağlam Temel,<br />
-              <span className="bg-gradient-to-r from-[#FF9E7F] via-[#E35205] to-[#fff] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#FF9E7F] via-[#E35205] to-[#A03500] bg-clip-text text-transparent">
                 Kanıtlanmış Başarı
               </span>
             </>
@@ -93,6 +77,7 @@ export default async function IndexPage({
         />
 
         <TestimonialsSection items={testimonialItems} title={testimonialsTitle} subtitle={testimonialsSubtitle} />
+        <LocalSeoSection />
         <LetsWorkSection />
       </div>
     </>

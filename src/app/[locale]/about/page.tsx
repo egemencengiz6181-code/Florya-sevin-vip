@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { motion } from 'framer-motion';
 import { useRef } from 'react';
 import dynamic from 'next/dynamic';
+import { site } from '@/config/site';
 const LocationMap = dynamic(() => import('@/components/shared/LocationMap'), { ssr: false, loading: () => <div className="h-[450px] bg-background" /> });
 const LetsWorkSection = dynamic(() => import('@/components/ui/lets-work-section'), { ssr: false, loading: () => <div className="h-64" /> });
 
@@ -134,6 +135,43 @@ export default function AboutPage() {
       </motion.section>
 
       {/* Sayfa sonu geçişi ve Harita */}
+      {/* Kurumsal Bilgiler */}
+      <section className="relative z-10 max-w-4xl mx-auto px-6 pb-24" aria-labelledby="corporate-info">
+        <div className="rounded-[32px] border border-black/10 dark:border-white/10 bg-white/60 dark:bg-white/[0.03] p-6 sm:p-10">
+          <h2 id="corporate-info" className="text-2xl md:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-6">
+            Kurumsal Bilgiler
+          </h2>
+          <dl className="grid gap-5 sm:grid-cols-2 text-sm">
+            <div>
+              <dt className="text-xs font-bold uppercase tracking-[0.2em] text-[#E35205] mb-1">Yasal Unvan</dt>
+              <dd className="text-slate-700 dark:text-white/70">{site.legalName}</dd>
+            </div>
+            <div>
+              <dt className="text-xs font-bold uppercase tracking-[0.2em] text-[#E35205] mb-1">Bağlı Olduğu Kurum</dt>
+              <dd className="text-slate-700 dark:text-white/70">
+                <a href={site.abdPageUrl} target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-[#E35205]">
+                  {site.parentOrganization.name}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs font-bold uppercase tracking-[0.2em] text-[#E35205] mb-1">Adres</dt>
+              <dd className="text-slate-700 dark:text-white/70">{site.address.full}</dd>
+            </div>
+            <div>
+              <dt className="text-xs font-bold uppercase tracking-[0.2em] text-[#E35205] mb-1">İletişim</dt>
+              <dd className="text-slate-700 dark:text-white/70">
+                <a href={`tel:${site.phoneE164}`} className="hover:text-[#E35205]">{site.phoneDisplay}</a>
+                <br />
+                <a href={`mailto:${site.email}`} className="hover:text-[#E35205]">
+                  {site.email.split('@')[0]}<wbr />@{site.email.split('@')[1]}
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
       <LocationMap />
       <LetsWorkSection />
     </div>

@@ -39,8 +39,24 @@ export default function ReneeServiceCard({ title, description, slug, href, featu
   }, []);
 
   return (
+    <>
+    {/* Mobil: kompakt, doğrudan tıklanabilir kart */}
+    <Link
+      href={href}
+      className="md:hidden flex items-center gap-4 w-full rounded-2xl border border-black/10 dark:border-white/10 bg-gradient-to-br from-black/[0.03] dark:from-white/5 to-primary/10 p-4 active:scale-[0.99] transition-transform"
+    >
+      <span className="w-12 h-12 shrink-0 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center">
+        <Icon className="w-6 h-6 text-primary" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-base font-bold text-slate-900 dark:text-white">{title}</span>
+        <span className="block text-xs text-slate-500 dark:text-white/50 line-clamp-2 leading-relaxed">{description}</span>
+      </span>
+      <ArrowRight className="w-4 h-4 shrink-0 text-primary" />
+    </Link>
+
     <div
-      className="relative h-[420px] w-full perspective-1000 group cursor-pointer select-none"
+      className="hidden md:block relative h-[420px] w-full perspective-1000 group cursor-pointer select-none"
       onMouseEnter={() => setIsFlipped(true)}
       onMouseLeave={() => setIsFlipped(false)}
       onClick={handleClick}
@@ -62,8 +78,7 @@ export default function ReneeServiceCard({ title, description, slug, href, featu
           <div className="w-12 h-1 bg-primary/30 rounded-full group-hover:w-24 group-hover:bg-primary/60 transition-all duration-500" />
           
           <div className="mt-8 flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-foreground/40 font-bold">
-            <span className="hidden sm:inline">Keşfet</span>
-            <span className="sm:hidden">Dokunun</span>
+            <span>Keşfet</span>
             <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
           </div>
         </div>
@@ -104,5 +119,6 @@ export default function ReneeServiceCard({ title, description, slug, href, featu
         </div>
       </motion.div>
     </div>
+    </>
   );
 }

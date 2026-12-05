@@ -52,6 +52,7 @@ export default function Navbar() {
     { name: t('services'), url: "/services", icon: ChevronDown, hasMegaMenu: true },
     { name: t('guidance'), url: "/rehberlik", icon: Users },
     { name: t('references'), url: "/references", icon: Award },
+    { name: t('blog'), url: "/blog", icon: FileText },
     { name: t('contact'), url: "/contact", icon: BookOpen },
   // eslint-disable-next-line react-hooks/exhaustive-deps
   ], [t])
@@ -102,9 +103,9 @@ export default function Navbar() {
 
   return (
     <>
-    <header className="fixed top-0 left-0 right-0 z-50 w-full px-6 md:px-12 py-5 flex items-center justify-between pointer-events-none">
+    <header className="fixed top-0 left-0 right-0 z-50 w-full px-5 md:px-10 py-4 md:py-5 flex items-center justify-between pointer-events-none">
       {/* Logo - Sol Taraf */}
-      <div className="pointer-events-auto w-[200px] md:w-[260px] flex items-center">
+      <div className="pointer-events-auto flex items-center shrink-0 xl:w-[220px]">
         <Link href="/" className="flex items-center">
           <Image 
                       src="/logos/Sevinc-Koleji-Logo.png" 
@@ -118,7 +119,7 @@ export default function Navbar() {
       </div>
 
       {/* Nav Linkleri - Orta Kısım (sadece desktop) */}
-      <div className="pointer-events-auto hidden md:flex flex-col items-center">
+      <div className="pointer-events-auto hidden xl:flex flex-col items-center">
         <div className="flex items-center gap-1 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10  py-1 px-1 rounded-full shadow-lg relative max-w-fit">
           {navItems.map((item) => {
             const isActive = activeTab === item.name
@@ -133,7 +134,7 @@ export default function Navbar() {
                 <Link
                   href={item.url}
                   className={cn(
-                    "relative cursor-pointer text-sm font-semibold px-6 py-2 rounded-full transition-colors flex items-center gap-2",
+                    "relative cursor-pointer text-sm font-semibold px-4 2xl:px-6 py-2 rounded-full transition-colors flex items-center gap-2 whitespace-nowrap",
                     "text-black/60 hover:text-black dark:text-white/60 dark:hover:text-white",
                     isActive && "text-black dark:text-white"
                   )}
@@ -205,15 +206,16 @@ export default function Navbar() {
       </div>
 
       {/* Sağ taraf - Analiz butonu (sadece desktop) */}
-      <div className="pointer-events-auto hidden md:flex items-center justify-end w-[225px]">
+      <div className="pointer-events-auto hidden xl:flex items-center justify-end xl:w-[220px]">
         <AnalysisModal />
       </div>
 
       {/* Hamburger butonu (sadece mobil) */}
       <button
-        className="pointer-events-auto md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-black/10 dark:bg-white/10 border border-black/10 dark:border-white/10  text-black dark:text-white"
+        className="pointer-events-auto xl:hidden flex items-center justify-center w-11 h-11 rounded-full bg-black/10 dark:bg-white/10 border border-black/10 dark:border-white/10  text-black dark:text-white"
         onClick={() => setIsMobileOpen((v) => !v)}
         aria-label="Menüyü aç/kapat"
+        aria-expanded={isMobileOpen}
       >
         <AnimatePresence mode="wait" initial={false}>
           {isMobileOpen ? (
@@ -238,7 +240,7 @@ export default function Navbar() {
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: "100%" }}
           transition={{ type: "spring", stiffness: 260, damping: 30 }}
-          className="fixed inset-0 z-40 flex flex-col bg-[#f4f4f8] dark:bg-[#0a0a0f]  md:hidden"
+          className="fixed inset-0 z-[60] flex flex-col bg-[#f4f4f8] dark:bg-[#0a0a0f] xl:hidden"
         >
           {/* Üst bar */}
           <div className="flex items-center justify-between px-6 py-5 border-b border-black/10 dark:border-white/10">

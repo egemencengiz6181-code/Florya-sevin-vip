@@ -25,6 +25,21 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      { source: '/', destination: '/tr', permanent: true },
+      // Eski ajans portfolyo sayfaları kaldırıldı
+      { source: '/:locale(tr|en)/works/:slug*', destination: '/tr', permanent: true },
+      // İngilizce sürüm yok — eski /en bağlantılarını Türkçeye yönlendir
+      { source: '/en', destination: '/tr', permanent: true },
+      { source: '/en/:path*', destination: '/tr/:path*', permanent: true },
+      // Sık aranan kısa yollar
+      { source: '/kvkk', destination: '/tr/kvkk-aydinlatma-metni', permanent: true },
+      { source: '/gizlilik', destination: '/tr/gizlilik-politikasi', permanent: true },
+      { source: '/blog', destination: '/tr/blog', permanent: true },
+      { source: '/iletisim', destination: '/tr/contact', permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

@@ -10,18 +10,18 @@ export default function LocationMap() {
         src="https://maps.google.com/maps?q=%C5%9Eenlikk%C3%B6y,+Florya+Caddesi,+%C3%96zgen+Sokak,+No:+3A/1,+Bak%C4%B1rk%C3%B6y/%C4%B0stanbul&t=&z=16&ie=UTF8&iwloc=&output=embed"
         width="100%"
         height="100%"
-        style={{ border: 0, filter: 'grayscale(1) contrast(1.2) invert(0.9)' }}
+        style={{ border: 0 }}
         allowFullScreen
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
-        className="transition-all duration-1000 group-hover:grayscale-0 group-hover:invert-0 group-hover:contrast-100"
-        title="Florya Sevinç VIP Dershanesi"
+        className="grayscale contrast-[1.1] dark:invert-[0.9] transition-all duration-700 group-hover:grayscale-0 group-hover:invert-0 group-hover:contrast-100"
+        title="Florya Sevinç VİP Dershanesi konumu — Şenlikköy, Florya Caddesi, Bakırköy"
       />
       
       {/* Sanatsal Geçiş Katmanları */}
-      <div className="absolute inset-0 pointer-events-none shadow-[inset_0_0_120px_rgba(0,0,0,0.9)]" />
-      <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-background via-background/80 to-transparent pointer-events-none" />
-      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background via-background/80 to-transparent pointer-events-none" />
+      <div className="absolute inset-0 pointer-events-none dark:shadow-[inset_0_0_120px_rgba(0,0,0,0.9)]" />
+      <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-background to-transparent pointer-events-none" />
+      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background to-transparent pointer-events-none" />
       
       {/* Konum Etiketi */}
       <motion.div 

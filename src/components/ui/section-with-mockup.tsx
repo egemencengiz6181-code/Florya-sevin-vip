@@ -167,7 +167,7 @@ const SectionWithMockup: React.FC<SectionWithMockupProps> = ({ title, descriptio
             </motion.div>
 
             {/* Red glow */}
-            <div className="absolute bottom-0 left-1/4 w-1/2 h-16 bg-[#E35205]/15  rounded-full pointer-events-none" />
+            <div className="absolute bottom-0 left-1/4 w-1/2 h-16 bg-[#E35205]/15 rounded-full blob-soft pointer-events-none" />
           </motion.div>
 
           {/* ── Right: text + stats ── */}

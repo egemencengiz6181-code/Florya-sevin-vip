@@ -3,7 +3,8 @@
 import { useRef, useEffect, useState } from "react";
 import Image from "next/image";
 import { Link } from "@/navigation";
-import { Mail, MapPin, Phone, ExternalLink } from "lucide-react";
+import { Mail, MapPin, Phone, Instagram } from "lucide-react";
+import { site } from "@/config/site";
 import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 
@@ -110,22 +111,40 @@ export default function HoverFooter() {
   const navLinks = [
     { name: nt("about"), href: "/about" },
     { name: nt("services"), href: "/services" },
+    { name: nt("guidance"), href: "/rehberlik" },
     { name: nt("references"), href: "/references" },
+    { name: nt("blog"), href: "/blog" },
     { name: nt("contact"), href: "/contact" },
   ];
 
-  const socialLinks: { icon: React.ReactNode; href: string; label: string }[] = [];
+  const programLinks = [
+    { name: "LGS Hazırlık (8. Sınıf)", href: "/services/8-sinif" },
+    { name: "YKS Hazırlık (12. Sınıf)", href: "/services/12-sinif" },
+    { name: "Mezun Programı", href: "/services/mezun" },
+    { name: "Birebir Özel Ders", href: "/services/ozel-ders" },
+    { name: "Deneme Kulübü", href: "/services/deneme-kulubu" },
+  ];
+
+  const legalLinks = [
+    { name: "KVKK Aydınlatma Metni", href: "/kvkk-aydinlatma-metni" },
+    { name: "Gizlilik Politikası", href: "/gizlilik-politikasi" },
+    { name: "Çerez Politikası", href: "/cerez-politikasi" },
+  ];
+
+  const socialLinks: { icon: React.ReactNode; href: string; label: string }[] = [
+    { icon: <Instagram className="w-4 h-4" />, href: site.instagram, label: "Instagram" },
+  ];
 
   return (
     <footer className="relative overflow-hidden border-t border-black/5 dark:border-white/5 bg-transparent">
       {/* Ambient background */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[900px] h-[400px] bg-[#E35205]/10  rounded-full" />
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[900px] h-[400px] bg-[#E35205]/10 rounded-full blob-soft" />
       </div>
 
       <div className="relative max-w-7xl mx-auto px-6 pt-20 pb-8">
         {/* Top grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 pb-16 border-b border-black/5 dark:border-white/5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 pb-16 border-b border-black/5 dark:border-white/5">
           {/* Brand */}
           <div className="space-y-6">
             <Link href="/" className="inline-block pointer-events-auto">
@@ -166,7 +185,23 @@ export default function HoverFooter() {
                     href={l.href}
                     className="text-sm text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors flex items-center gap-1.5 group pointer-events-auto"
                   >
-                    <ExternalLink className="w-3 h-3 opacity-0 group-hover:opacity-100 text-[#E35205] transition-opacity" />
+                    {l.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Programs */}
+          <div className="space-y-6">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-slate-400 dark:text-white/25">Programlar</p>
+            <ul className="space-y-3">
+              {programLinks.map((l) => (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    className="text-sm text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors"
+                  >
                     {l.name}
                   </Link>
                 </li>
@@ -179,20 +214,22 @@ export default function HoverFooter() {
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-slate-400 dark:text-white/25">{ft('contact')}</p>
             <ul className="space-y-4">
               <li>
-                <a href="mailto:floryasevinckurumlari@abdkurumlari.com" className="flex items-center gap-3 text-sm text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors group pointer-events-auto">
+                <a href={`mailto:${site.email}`} className="flex items-center gap-3 text-sm text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors group pointer-events-auto min-w-0">
                   <Mail className="w-4 h-4 text-[#E35205] shrink-0" />
-                  floryasevinckurumlari@abdkurumlari.com
+                  <span className="min-w-0">{site.email.split("@")[0]}<wbr />@{site.email.split("@")[1]}</span>
                 </a>
               </li>
               <li>
-                <a href="tel:+902125984550" className="flex items-center gap-3 text-sm text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors pointer-events-auto">
+                <a href={`tel:${site.phoneE164}`} className="flex items-center gap-3 text-sm text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors pointer-events-auto">
                   <Phone className="w-4 h-4 text-[#E35205] shrink-0" />
-                  0(212) 598 45 50
+                  {site.phoneDisplay}
                 </a>
               </li>
               <li className="flex items-start gap-3 text-sm text-slate-500 dark:text-white/40">
                 <MapPin className="w-4 h-4 text-[#E35205] shrink-0 mt-0.5" />
-                <span>{ft('address')}</span>
+                <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 dark:hover:text-white transition-colors">
+                  {site.address.full}
+                </a>
               </li>
             </ul>
           </div>
@@ -203,12 +240,41 @@ export default function HoverFooter() {
           <TextHoverEffect text="FLORYA SEVİNÇ VİP" />
         </div>
 
+        {/* Legal / corporate info */}
+        <div className="pt-6 pb-6 border-t border-black/5 dark:border-white/5 grid gap-4 md:grid-cols-2 text-xs leading-relaxed text-slate-500 dark:text-white/35">
+          <div>
+            <p>
+              <span className="font-semibold text-slate-600 dark:text-white/55">Yasal Unvan:</span> {site.legalName}
+            </p>
+            <p>
+              <a
+                href={site.abdPageUrl}
+                target="_blank"
+                rel="noopener"
+                className="underline underline-offset-2 hover:text-[#E35205] transition-colors"
+              >
+                {site.parentOrganization.name}
+              </a>{" "}
+              bünyesinde faaliyet gösteren bir özel öğretim kursudur.
+            </p>
+          </div>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 md:justify-end md:items-start">
+            {legalLinks.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="hover:text-[#E35205] transition-colors underline-offset-2 hover:underline">
+                  {l.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
         {/* Bottom bar */}
-        <div className="pt-6 border-t border-black/5 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-slate-400 dark:text-white/20">
-            © {new Date().getFullYear()} Florya Sevinç VIP Dershanesi. {ft('rights_suffix')}
+        <div className="pt-6 pb-24 xl:pb-0 border-t border-black/5 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+          <p className="text-xs text-slate-400 dark:text-white/30">
+            © {new Date().getFullYear()} {site.legalName}. {ft('rights_suffix')}
           </p>
-          <p className="text-xs text-slate-400 dark:text-white/20">
+          <p className="text-xs text-slate-400 dark:text-white/30">
             {ft('tagline')}
           </p>
         </div>

@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import {getMessages, getTranslations} from 'next-intl/server';
 import Navbar from '@/components/shared/Navbar';
 import Footer from '@/components/shared/Footer';
@@ -7,6 +7,8 @@ import Providers from './providers';
 import {locales} from '@/config/locales';
 import { Inter } from 'next/font/google';
 import '../globals.css';
+import JsonLd from '@/components/shared/JsonLd';
+import { site, SITE_URL } from '@/config/site';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -28,41 +30,43 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'Index' });
 
-  const origin = 'https://www.floryasevinc.com';
+  const origin = SITE_URL;
 
   return {
-    title: t('title'),
+    title: { absolute: t('title') },
     description: t('description'),
     keywords: [
       'Florya dershane',
+      'Florya Sevinç VİP',
+      'Bakırköy dershane',
+      'Yeşilköy dershane',
+      'Florya özel öğretim kursu',
+      'Florya LGS kursu',
+      'Florya YKS kursu',
+      'Bakırköy LGS dershanesi',
+      'Bakırköy mezun kursu',
       'Florya özel ders',
-      'LGS hazırlık Florya',
-      'YKS hazırlık İstanbul',
-      'ortaokul hazırlık',
-      'lise hazırlık',
-      'Sevinç VIP',
-      'özel eğitim Florya',
-      'TYT AYT hazırlık',
-      'deneme sınavı',
-      'bireysel rehberlik',
+      'TYT AYT hazırlık Bakırköy',
+      'deneme kulübü Florya',
     ],
     category: 'education',
-    alternates: {
-      canonical: `${origin}/${locale}`,
-    },
+    applicationName: site.brandName,
+    authors: [{ name: site.legalName, url: origin }],
+    creator: site.legalName,
+    publisher: site.legalName,
+    formatDetection: { telephone: true, email: true, address: true },
     openGraph: {
       type: 'website',
       locale: 'tr_TR',
-      siteName: 'Florya Sevinç VIP Dershanesi',
+      siteName: site.brandName,
       title: t('title'),
       description: t('description'),
-      url: `${origin}/${locale}`,
       images: [
         {
-          url: `${origin}/logos/Sevinc-Koleji-Logo.png`,
-          width: 1200,
-          height: 630,
-          alt: 'Florya Sevinç VIP Dershanesi',
+          url: `${origin}/okul/okul.jpeg`,
+          width: 1360,
+          height: 1020,
+          alt: 'Florya Sevinç VİP Dershanesi',
         },
       ],
     },
@@ -89,6 +93,83 @@ export async function generateMetadata({
   };
 }
 
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#E35205',
+};
+
+const organizationLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': ['EducationalOrganization', 'LocalBusiness'],
+      '@id': `${SITE_URL}/#organization`,
+      name: site.brandName,
+      alternateName: ['Florya Sevinç VIP', 'Sevinç VİP Florya', 'Florya Sevinç Dershanesi'],
+      legalName: site.legalName,
+      url: SITE_URL,
+      logo: `${SITE_URL}/logos/Sevinc-Koleji-Logo.png`,
+      image: `${SITE_URL}/okul/okul.jpeg`,
+      description:
+        "Florya Sevinç VİP Özel Öğretim Kursu; Florya, Yeşilköy ve Bakırköy'de 5. sınıftan mezuna LGS ve YKS hazırlık, birebir özel ders, deneme kulübü ve rehberlik hizmeti sunar.",
+      email: site.email,
+      telephone: site.phoneIntl,
+      priceRange: '₺₺',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: site.address.street,
+        addressLocality: site.address.district,
+        addressRegion: site.address.city,
+        postalCode: site.address.postalCode,
+        addressCountry: site.address.country,
+      },
+      geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
+      hasMap: site.mapsUrl,
+      areaServed: site.areaServed.map((name) => ({ '@type': 'Place', name })),
+      parentOrganization: {
+        '@type': 'EducationalOrganization',
+        name: site.parentOrganization.name,
+        url: site.parentOrganization.url,
+      },
+      sameAs: [site.instagram, site.abdPageUrl],
+      contactPoint: {
+        '@type': 'ContactPoint',
+        telephone: site.phoneIntl,
+        email: site.email,
+        contactType: 'customer service',
+        areaServed: 'TR',
+        availableLanguage: 'Turkish',
+      },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Eğitim Programları',
+        itemListElement: [
+          ['LGS Hazırlık (8. Sınıf)', '/services/8-sinif'],
+          ['YKS Hazırlık (12. Sınıf)', '/services/12-sinif'],
+          ['Mezun YKS Programı', '/services/mezun'],
+          ['Ortaokul Destek (5-7. Sınıf)', '/services/5-sinif'],
+          ['Lise Destek (9-11. Sınıf)', '/services/9-sinif'],
+          ['Birebir Özel Ders', '/services/ozel-ders'],
+          ['Deneme Kulübü', '/services/deneme-kulubu'],
+        ].map(([name, path]) => ({
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Course', name, url: `${SITE_URL}/tr${path}`, provider: { '@id': `${SITE_URL}/#organization` } },
+        })),
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: site.brandName,
+      inLanguage: 'tr-TR',
+      publisher: { '@id': `${SITE_URL}/#organization` },
+    },
+  ],
+};
+
 export default async function LocaleLayout({
   children,
   params,
@@ -102,36 +183,12 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className={inter.variable} suppressHydrationWarning>
       <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "EducationalOrganization",
-              "name": "Florya Sevinç VIP Dershanesi",
-              "url": "https://www.floryasevinc.com",
-              "description": "Florya'da ortaokul, lise ve YKS hazırlık ders programları. Deneyimli öğretmenler, bireysel takip ve kanıtlanmış ders programları.",
-              "address": {
-                "@type": "PostalAddress",
-                "addressLocality": "Florya",
-                "addressRegion": "İstanbul",
-                "addressCountry": "TR"
-              },
-              "telephone": "+90 212 598 4550",
-              "sameAs": [
-                "https://www.instagram.com/florya.sevinc.vip/"
-              ]
-            })
-          }}
-        />
+        <JsonLd data={organizationLd} />
       </head>
       <body className="bg-background text-foreground antialiased selection:bg-primary/30 min-h-screen relative font-sans" suppressHydrationWarning>
         <Providers locale={locale} messages={messages ?? {}}>
             <Navbar />
-            <main className="relative z-10 pb-20 md:pb-0">
+            <main className="relative z-10 pb-20 xl:pb-0">
               {children}
             </main>
             <Footer />

@@ -5,6 +5,8 @@ import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { MessageCircle, Mail, Send, Loader2, CheckCircle2, ChevronDown } from 'lucide-react';
+import { site } from '@/config/site';
+import KvkkConsent from '@/components/shared/KvkkConsent';
 
 export default function LetsWorkSection() {
   const t = useTranslations('LetsWork');
@@ -13,22 +15,26 @@ export default function LetsWorkSection() {
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
   const [form, setForm] = useState({ name: '', email: '', phone: '', message: '' });
+  const [consent, setConsent] = useState(false);
+  const [error, setError] = useState('');
 
   const set = (k: keyof typeof form, v: string) => setForm(p => ({ ...p, [k]: v }));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.name || !form.email) return;
+    if (!form.name || !form.phone || !consent) return;
     setLoading(true);
+    setError('');
     try {
-      await fetch('/api/contact', {
+      const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'contact', ...form }),
+        body: JSON.stringify({ type: 'contact', ...form, consent }),
       });
+      if (!res.ok) throw new Error('send failed');
       setSent(true);
-    } catch (err) {
-      console.error(err);
+    } catch {
+      setError(`Mesajınız gönderilemedi. Lütfen ${site.phoneDisplay} numarasından bizi arayın.`);
     } finally {
       setLoading(false);
     }
@@ -107,13 +113,13 @@ export default function LetsWorkSection() {
             </button>
 
             <a
-              href="mailto:floryasevinckurumlari@abdkurumlari.com"
+              href={`mailto:${site.email}`}
               className="flex items-center gap-3 text-foreground/60 hover:text-slate-900 dark:hover:text-white transition-colors group min-w-0"
             >
               <div className="w-12 h-12 rounded-full border border-black/10 dark:border-white/10 flex items-center justify-center group-hover:border-primary/50 group-hover:bg-primary/5 transition-all shrink-0">
                 <Mail className="w-5 h-5" />
               </div>
-              <span className="font-light text-sm sm:text-base truncate">floryasevinckurumlari@abdkurumlari.com</span>
+              <span className="font-light text-sm sm:text-base break-all">{site.email}</span>
             </a>
           </motion.div>
 
@@ -139,14 +145,16 @@ export default function LetsWorkSection() {
                   ) : (
                     <form onSubmit={handleSubmit} className="space-y-4">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <input required className={inputCls} placeholder={ct('form.name_placeholder')} value={form.name} onChange={e => set('name', e.target.value)} />
-                        <input required type="email" className={inputCls} placeholder={ct('form.email_placeholder')} value={form.email} onChange={e => set('email', e.target.value)} />
+                        <input required className={inputCls} aria-label="Ad Soyad" placeholder={ct('form.name_placeholder')} value={form.name} onChange={e => set('name', e.target.value)} />
+                        <input required type="tel" inputMode="tel" autoComplete="tel" className={inputCls} aria-label="Telefon" placeholder={ct('form.phone_placeholder')} value={form.phone} onChange={e => set('phone', e.target.value)} />
                       </div>
-                      <input type="tel" className={inputCls} placeholder={ct('form.phone_placeholder')} value={form.phone} onChange={e => set('phone', e.target.value)} />
-                      <textarea rows={4} className={`${inputCls} resize-none`} placeholder={ct('form.message_placeholder')} value={form.message} onChange={e => set('message', e.target.value)} />
+                      <input type="email" autoComplete="email" className={inputCls} aria-label="E-posta" placeholder={ct('form.email_placeholder')} value={form.email} onChange={e => set('email', e.target.value)} />
+                      <textarea rows={4} className={`${inputCls} resize-none`} aria-label="Mesaj" placeholder={ct('form.message_placeholder')} value={form.message} onChange={e => set('message', e.target.value)} />
+                      <KvkkConsent id="kvkk-letswork" checked={consent} onChange={setConsent} />
+                      {error && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{error}</p>}
                       <button
                         type="submit"
-                        disabled={loading}
+                        disabled={loading || !consent}
                         className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#E35205] hover:bg-[#A03500] disabled:opacity-40 text-white font-semibold text-sm transition-all hover:scale-[1.02] active:scale-95"
                       >
                         {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
@@ -162,7 +170,7 @@ export default function LetsWorkSection() {
       </div>
 
       {/* Background Ambience */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5  rounded-full pointer-events-none z-[1]" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blob-soft pointer-events-none z-[1]" />
     </section>
   );
 }
