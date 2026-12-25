@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl';
 import { MessageCircle, Mail, Send, Loader2, CheckCircle2, ChevronDown } from 'lucide-react';
 import { site } from '@/config/site';
 import KvkkConsent from '@/components/shared/KvkkConsent';
+import { trackLead } from '@/lib/lead-tracking';
 
 export default function LetsWorkSection() {
   const t = useTranslations('LetsWork');
@@ -32,6 +33,7 @@ export default function LetsWorkSection() {
         body: JSON.stringify({ type: 'contact', ...form, consent }),
       });
       if (!res.ok) throw new Error('send failed');
+      await trackLead({ phone: form.phone, email: form.email });
       setSent(true);
     } catch {
       setError(`Mesajınız gönderilemedi. Lütfen ${site.phoneDisplay} numarasından bizi arayın.`);

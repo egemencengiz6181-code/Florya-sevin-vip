@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { CheckCircle2, Send, Loader2 } from "lucide-react";
 import Image from "next/image";
 import KvkkConsent from "@/components/shared/KvkkConsent";
+import { trackLead } from "@/lib/lead-tracking";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
@@ -84,6 +85,7 @@ ${formData.notes ? `\nNot: ${formData.notes}` : ""}`,
 
       if (!response.ok) throw new Error("Form gönderilemedi");
 
+      await trackLead({ phone: formData.phone, email: formData.email });
       setIsSuccess(true);
     } catch (err) {
       setError("Bir hata oluştu. Lütfen tekrar deneyin.");

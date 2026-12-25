@@ -7,6 +7,7 @@ import { MapPin, Phone, Mail, Send, MessageCircle, Building2, Loader2, CheckCirc
 import dynamic from 'next/dynamic';
 import { site } from '@/config/site';
 import KvkkConsent from '@/components/shared/KvkkConsent';
+import { trackLead } from '@/lib/lead-tracking';
 
 const LocationMap = dynamic(() => import('@/components/shared/LocationMap'), {
   ssr: false,
@@ -38,6 +39,7 @@ export default function ContactPage() {
         body: JSON.stringify({ type: 'contact', ...form, consent }),
       });
       if (!res.ok) throw new Error('send failed');
+      await trackLead({ phone: form.phone, email: form.email });
       setSent(true);
     } catch {
       setError(`Mesajınız gönderilemedi. Lütfen ${site.phoneDisplay} numarasından bizi arayın veya WhatsApp'tan yazın.`);

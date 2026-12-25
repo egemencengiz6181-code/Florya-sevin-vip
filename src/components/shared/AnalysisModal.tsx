@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { X, ArrowRight, ArrowLeft, CheckCircle2, Building2, Lightbulb, Send, Loader2 } from "lucide-react";
 import { GradientButton } from "@/components/ui/gradient-button";
 import KvkkConsent from "./KvkkConsent";
+import { trackLead } from "@/lib/lead-tracking";
 import { site } from "@/config/site";
 
 // ── Types ────────────────────────────────────────────────────────────────────
@@ -163,6 +164,7 @@ export default function AnalysisModal() {
         body: JSON.stringify({ type: "analysis", ...form, consent }),
       });
       if (!res.ok) throw new Error("send failed");
+      await trackLead({ phone: form.phone, email: form.email });
       setSuccess(true);
       setStep(totalSteps);
     } catch {

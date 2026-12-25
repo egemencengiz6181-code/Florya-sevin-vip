@@ -18,6 +18,11 @@ const inter = Inter({
   fallback: ['system-ui', 'arial'],
 });
 
+const GTM_ID = 'GTM-KSCWDFL3';
+const gtmInit = `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`;
+
 export function generateStaticParams() {
   return locales.map((locale) => ({locale}));
 }
@@ -183,6 +188,8 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className={inter.variable} suppressHydrationWarning>
       <head>
+        <script async src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} />
+        <script dangerouslySetInnerHTML={{ __html: gtmInit }} />
         <JsonLd data={organizationLd} />
       </head>
       <body className="bg-background text-foreground antialiased selection:bg-primary/30 min-h-screen relative font-sans" suppressHydrationWarning>
